@@ -1,8 +1,8 @@
-# 📈 Análise de Mercado Financeiro
+# Análise de Mercado Financeiro
 
-Dashboard desenvolvido em Python para análise de ativos financeiros e comparação de desempenho com benchmarks utilizando dados reais de mercado.
+Dashboard em Python para análise de ativos financeiros e comparação de desempenho com benchmarks, usando dados reais de mercado.
 
-🔗 **Demo online:** https://market-analysis-dashboard.streamlit.app/
+Demo online: https://market-analysis-dashboard.streamlit.app/
 
 ![Visão geral do dashboard](images/dashboard-overview.png)
 
@@ -120,9 +120,7 @@ Durante o desenvolvimento, trabalhei principalmente com:
 
 ## Status
 
-**v1.0 concluída e publicada.**
-
-O projeto possui coleta de dados, análise de retorno e risco, médias móveis, comparação com benchmark, interface interativa e deploy público.
+A aplicação está publicada e pode ser acessada no link acima. Ela já tem coleta de dados, análise de retorno e risco, médias móveis, comparação com benchmark e interface interativa.
 
 ---
 
