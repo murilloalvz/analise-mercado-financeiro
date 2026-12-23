@@ -1,89 +1,89 @@
 # Análise de Mercado Financeiro
 
-Dashboard em Python para análise de ativos financeiros e comparação de desempenho com benchmarks, usando dados reais de mercado.
+Dashboard em Python para análise exploratória de ativos financeiros e comparação de desempenho com um benchmark, usando dados reais de mercado.
+A aplicação permite selecionar ativo, benchmark e período para acompanhar indicadores de retorno, risco e tendência.
 
-Demo online: https://market-analysis-dashboard.streamlit.app/
+**[Acessar aplicação online](https://market-analysis-dashboard.streamlit.app/)**
+
+## Visão geral
 
 ![Visão geral do dashboard](images/dashboard-overview.png)
 
-## Sobre o projeto
-
-A aplicação permite selecionar um ativo, período de análise e benchmark para acompanhar indicadores de retorno, risco e tendência.
-
-Os dados são obtidos através do Yahoo Finance e processados com Pandas. A interface foi desenvolvida com Streamlit e as visualizações com Matplotlib.
-
 ## Funcionalidades
 
-- Consulta de dados históricos de ativos
-- Seleção de ativo, benchmark e período
+- Consulta de dados históricos de ativos no Yahoo Finance
+- Seleção de ativo principal, benchmark e período (1 mês a 5 anos)
 - Cálculo de retorno no período
-- Retorno diário médio
-- Volatilidade diária
-- Médias móveis de 20 e 50 períodos
+- Retorno diário médio e volatilidade diária
+- Médias móveis de 20 e 50 períodos sobre o preço de fechamento
 - Comparação de desempenho entre ativo e benchmark
 - Normalização das séries para base 100
 - Desempenho relativo em pontos percentuais
-- Validação de ativos sem dados e entradas inválidas
+- Validação de ativos sem dados e de ativo igual ao benchmark
 
-## Comparação com benchmark
+## Stack
 
-Além da análise individual do ativo, o dashboard permite comparar retorno e volatilidade com outro ativo utilizado como benchmark.
+**Python • Pandas • yfinance • Matplotlib • Streamlit**
 
-As séries são normalizadas para uma mesma base, permitindo comparar sua evolução independentemente da diferença entre os preços nominais.
+## Fluxo da aplicação
 
-![Comparação com benchmark](images/benchmark-comparison.png)
+```text
+Ticker do ativo + benchmark + período
+    ↓
+Coleta no Yahoo Finance (yfinance)
+    ↓
+Validação dos dados retornados
+    ↓
+Indicadores: retorno, retorno diário, volatilidade, médias móveis
+    ↓
+Normalização base 100 e desempenho relativo
+    ↓
+Gráficos de preço e de comparação
+```
 
-## Tecnologias
+## Formato dos dados
 
-- Python
-- Pandas
-- yfinance
-- Matplotlib
-- Streamlit
-- Git e GitHub
+Os dados vêm do Yahoo Finance, coletados com `yfinance` (`auto_adjust=True`, ou seja, preços já ajustados por proventos e desdobramentos). A análise usa a coluna `Close` (fechamento) da série histórica retornada.
 
-## Estrutura do projeto
+Colunas derivadas calculadas no projeto:
+
+- `Retorno_Diario` — variação percentual diária do fechamento
+- `Media_Movel_20` / `Media_Movel_50` — médias móveis do fechamento
+- `Preco_Normalizado` — fechamento dividido pelo primeiro fechamento do período, vezes 100
+
+Exemplos de tickers disponíveis no Yahoo Finance: `PETR4.SA` • `VALE3.SA` • `BOVA11.SA` • `AAPL` • `MSFT` • `NVDA` • `SPY`
+
+## Estrutura
 
 ```text
 analise-mercado-financeiro/
-├── app.py
-├── src/
-│   ├── data.py
-│   ├── analysis.py
-│   └── charts.py
 ├── images/
-│   ├── dashboard-overview.png
-│   └── benchmark-comparison.png
-├── requirements.txt
-└── README.md
+│   ├── benchmark-comparison.png
+│   └── dashboard-overview.png
+├── src/
+│   ├── analysis.py
+│   ├── charts.py
+│   └── data.py
+├── .gitignore
+├── app.py
+├── README.md
+└── requirements.txt
 ```
 
-A aplicação foi organizada separando responsabilidades:
+Responsabilidades: `data.py` coleta os dados, `analysis.py` concentra os cálculos e indicadores, `charts.py` monta as visualizações e `app.py` é a interface Streamlit que integra os módulos.
 
-- `data.py` — coleta e preparação dos dados
-- `analysis.py` — cálculos e indicadores
-- `charts.py` — visualizações
-- `app.py` — interface e integração dos módulos
-
-## Como executar
-
-Clone o repositório:
+## Executando localmente
 
 ```bash
 git clone https://github.com/murilloalvz/analise-mercado-financeiro.git
 cd analise-mercado-financeiro
-```
-
-Crie e ative um ambiente virtual:
-
-```bash
 python -m venv venv
 ```
 
-Windows:
+Windows (PowerShell):
 
-```bash
-.\venv\Scripts\activate
+```powershell
+.\venv\Scripts\Activate.ps1
 ```
 
 Linux/macOS:
@@ -92,37 +92,25 @@ Linux/macOS:
 source venv/bin/activate
 ```
 
-Instale as dependências e execute:
+Depois:
 
 ```bash
 pip install -r requirements.txt
 streamlit run app.py
 ```
 
-## Exemplos de ativos
+## Mais telas
 
-A aplicação pode analisar tickers disponíveis no Yahoo Finance, como:
+![Comparação com benchmark](images/benchmark-comparison.png)
 
-`PETR4.SA` • `VALE3.SA` • `BOVA11.SA` • `AAPL` • `MSFT` • `NVDA` • `SPY`
+## Possíveis evoluções
 
-## O que desenvolvi neste projeto
+- Testes automatizados dos cálculos em `analysis.py`
+- Cache das consultas ao Yahoo Finance
+- Novos indicadores de risco e tendência
+- Exportação dos dados e indicadores em CSV
 
-Durante o desenvolvimento, trabalhei principalmente com:
+## Autor
 
-- manipulação de DataFrames e séries temporais;
-- consumo e tratamento de dados externos;
-- cálculo de indicadores financeiros;
-- normalização e comparação de séries;
-- visualização de dados;
-- tratamento de entradas e casos extremos;
-- organização modular de uma aplicação Python;
-- versionamento com Git e GitHub.
-
-## Status
-
-A aplicação está publicada e pode ser acessada no link acima. Ela já tem coleta de dados, análise de retorno e risco, médias móveis, comparação com benchmark e interface interativa.
-
----
-
-**Murillo Lourenço**  
-Análise e Desenvolvimento de Sistemas — FATEC Sorocaba
+**Murillo Lourenço**
+ADS — FATEC Sorocaba
